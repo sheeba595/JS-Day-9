@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Theme Switcher</title>
+</head>
+<body>
+
+    <h2>Dynamic Theme Switcher</h2>
+
+    <button onclick="setTheme('blue')">Blue</button>
+    <button onclick="setTheme('green')">Green</button>
+    <button onclick="setTheme('yellow')">Yellow</button>
+
+    <p>This is a sample text to demonstrate theme changes.</p>
+
+    <script>
+        function setTheme(color) {
+            if(color === "blue") {
+                document.body.style.backgroundColor = "#3498db";
+                document.body.style.color = "white";
+            } else if(color === "green") {
+                document.body.style.backgroundColor = "#2ecc71";
+                document.body.style.color = "white";
+            } else if(color === "yellow") {
+                document.body.style.backgroundColor = "#f1c40f";
+                document.body.style.color = "black";
+            }
+        }
+    </script>
+</body>
+</html>

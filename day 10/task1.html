@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Light/Dark Mode Toggle</title>
+    <style>
+        body.light {
+            background-color: white;
+            color: black;
+        }
+        body.dark {
+            background-color: #222;
+            color: white;
+        }
+    </style>
+</head>
+<body class="light">
+
+    <h2>Light/Dark Mode Toggle</h2>
+    <button onclick="toggleMode()">Toggle Mode</button>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle("dark");
+            document.body.classList.toggle("light");
+        }
+    </script>
+</body>
+</html>

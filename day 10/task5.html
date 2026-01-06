@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List App</title>
+</head>
+<body>
+
+    <h2>To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        let tasks = [];
+
+        function addTask() {
+            let task = document.getElementById("taskInput").value;
+            if(task.trim() !== "") {
+                tasks.push({text: task, done: false});
+                document.getElementById("taskInput").value = "";
+                showTasks();
+            }
+        }
+
+        function toggleTask(index) {
+            tasks[index].done = !tasks[index].done;
+            showTasks();
+        }
+
+        function removeTask(index) {
+            tasks.splice(index, 1);
+            showTasks();
+        }
+
+        function showTasks() {
+            let list = document.getElementById("taskList");
+            list.innerHTML = "";
+            tasks.forEach((task, i) => {
+                let li = document.createElement("li");
+                li.textContent = task.text;
+                li.style.textDecoration = task.done ? "line-through" : "none";
+
+                li.onclick = () => toggleTask(i);
+
+                let removeBtn = document.createElement("button");
+                removeBtn.textContent = "Remove";
+                removeBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    removeTask(i);
+                };
+
+                li.appendChild(removeBtn);
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Filter</title>
+</head>
+<body>
+
+    <h2>Live Search Filter</h2>
+    <input type="text" id="searchInput" placeholder="Search items..." onkeyup="filterList()">
+    
+    <ul id="itemList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Orange</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+    </ul>
+
+    <script>
+        function filterList() {
+            let filter = document.getElementById("searchInput").value.toLowerCase();
+            let list = document.getElementById("itemList").getElementsByTagName("li");
+            for (let i = 0; i < list.length; i++) {
+                let text = list[i].textContent.toLowerCase();
+                list[i].style.display = text.includes(filter) ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>

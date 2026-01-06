@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stopwatch Timer</title>
+</head>
+<body>
+
+    <h2>Stopwatch Timer</h2>
+    <h3 id="timer">0s</h3>
+
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <button onclick="resetTimer()">Reset</button>
+
+    <script>
+        let seconds = 0;
+        let interval;
+
+        function startTimer() {
+            if (!interval) {
+                interval = setInterval(() => {
+                    seconds++;
+                    document.getElementById("timer").textContent = seconds + "s";
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            clearInterval(interval);
+            interval = null;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            seconds = 0;
+            document.getElementById("timer").textContent = "0s";
+        }
+    </script>
+</body>
+</html>
